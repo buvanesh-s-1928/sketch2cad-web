@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAiFi | Sketch to CAD</title>
+  <meta name="description" content="Turn a photo of a hand-drawn engineering sketch into a dimensioned DXF.">
+  <meta name="theme-color" content="#f2f1ec">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- the ?v= forces browsers that cached earlier files to fetch these -->
+  <link rel="stylesheet" href="app.css?v=6">
+  <link rel="stylesheet" href="live.css?v=6">
+  <script src="live.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
+</head>
+<body data-view="start">
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="brand" href="#/" aria-label="ZAiFi Sketch to CAD, start over">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="20" fill="#333c4d"/><circle cx="49.5" cy="18" r="8.5" fill="#fff"/><path fill="#fff" d="M42 31H59V51L42 41.5ZM42 46L59 55.5V63L42 53.5ZM42 58L59 67.5V70Q60 82 69 84.5V89H31V84.5Q41 82 42 70Z"/></svg>
+        <span class="brand__word">ZAiFi <span class="brand__product">Sketch to CAD</span></span>
+      </a>
+      <div class="nav__end">
+        <p class="reader" id="reader" role="status" aria-live="polite">
+          <span class="reader-dot" aria-hidden="true"></span><span id="reader-text">Checking the size reader</span>
+        </p>
+        <a class="nav__link" href="https://zaifi-landing.vercel.app/#how">How it works</a>
+        <a class="nav__link" href="https://zaifi-landing.vercel.app/blog/">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ start -->
+    <section class="view view-start" id="view-start" aria-labelledby="start-title">
+      <div class="start-copy">
+        <h1 id="start-title">Turn a sketch into a dimensioned DXF.</h1>
+        <p class="lede">Drop a photo or scan of the sketch. The written sizes are read, the lines are cleaned up, and the part is drawn to those sizes.</p>
+      </div>
+
+      <div class="start-up">
+        <label class="up__zone" id="drop" for="file">
+          <input id="file" class="sr-only" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.pdf,image/*,application/pdf">
+          <svg class="up__art" viewBox="0 0 120 84" aria-hidden="true">
+            <path class="art-part" pathLength="1" d="M18 66V28h30V16h54v50z"/>
+            <circle class="art-hole" pathLength="1" cx="78" cy="42" r="9"/>
+            <path class="art-centre" d="M64 42h28M78 28v28"/>
+            <path class="art-dim" pathLength="1" d="M18 78h84M18 72v10M102 72v10"/>
+          </svg>
+          <span class="up__big">Drop your sketch here</span>
+          <span class="up__meta">PNG, JPG, WebP, TIFF or PDF, up to <span id="max-mb">16</span>&nbsp;MB.<span class="up__paste"> Or paste it with Ctrl+V.</span></span>
+          <span class="btn btn--primary">Choose a file</span>
+        </label>
+        <!-- phones and tablets: open the camera directly -->
+        <label class="btn btn--ghost up__camera">
+          <input id="camera" class="sr-only" type="file" accept="image/*" capture="environment">
+          Use your phone camera
+        </label>
+
+        <div class="options">
+          <label class="switch">
+            <input id="opt-read" type="checkbox" role="switch" checked>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-text">Read the written sizes</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Scale if no size can be read</span>
+            <span class="field-box">
+              <input id="opt-scale" type="text" inputmode="decimal" autocomplete="off" placeholder="optional" aria-describedby="scale-help">
+              <span class="field-unit" id="scale-help">mm per pixel</span>
+            </span>
+          </label>
+        </div>
+        <p class="error" id="start-error" role="alert" hidden></p>
+        <p class="reader-note" id="reader-note" role="status" hidden>The size reader is offline right now, so lines are traced but not sized. Give a scale to get millimetres, or try again later.</p>
+
+        <div class="recent sheet" id="recent" hidden>
+          <h2 class="t-letter">Recent drawings</h2>
+          <ol class="recent-list" id="recent-list"></ol>
+        </div>
+      </div>
+
+      <div class="start-specs">
+        <h2 class="sr-only">Early test: what to expect</h2>
+        <dl class="specs">
+          <div><dt>Works best on</dt><dd>One view of one flat part, with straight lines and circles, photographed or scanned straight on.</dd></div>
+          <div><dt>Not yet</dt><dd>Several views on one sheet, 3D views, section views and hidden lines.</dd></div>
+          <div><dt>Privacy</dt><dd>Your drawings are shown only in this browser and are deleted after 24 hours.</dd></div>
+        </dl>
+        <p class="footnote">This is a prototype. Lines can be missing or extra, so check every line and size before you use the DXF.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ working -->
+    <section class="view view-work" id="view-work" hidden aria-labelledby="work-title">
+      <div class="work-head">
+        <h1 id="work-title" class="work-title"><span class="chap" id="work-verb">Converting</span> <span id="work-name"></span></h1>
+        <button type="button" class="btn btn--ghost btn--sm" id="work-skip" hidden>Skip to the result</button>
+      </div>
+      <ol class="rail" id="steps" aria-label="Stages">
+        <li data-stage="page">Find the page</li>
+        <li data-stage="read">Read the sizes</li>
+        <li data-stage="trace">Trace the lines</li>
+        <li data-stage="size">Size the part</li>
+        <li data-stage="write">Write the files</li>
+      </ol>
+      <div class="work-grid">
+        <figure class="board">
+          <div class="desk" id="desk"></div>
+          <figcaption class="board-caption" id="board-caption" aria-live="polite"></figcaption>
+        </figure>
+        <aside class="sheet ticket" aria-labelledby="ticket-title">
+          <h2 class="t-letter ticket-title" id="ticket-title">Job ticket</h2>
+          <ol class="ledger" id="ledger"></ol>
+          <p class="error" id="work-error" role="alert" hidden></p>
+          <a class="btn btn--ghost btn--sm" id="work-back" href="#/" hidden>Try another sketch</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ result -->
+    <section class="view view-result" id="view-result" hidden aria-labelledby="result-title">
+      <div class="result-head">
+        <div class="result-name">
+          <h1 id="result-title" class="result-title"></h1>
+          <p class="result-meta" id="result-meta"></p>
+        </div>
+        <div class="result-actions">
+          <a class="link" id="dl-input" download>Original</a>
+          <a class="btn btn--ghost btn--sm" id="dl-svg" download>SVG</a>
+          <a class="btn btn--ghost btn--sm" id="dl-report" download>Report</a>
+          <a class="btn btn--primary btn--sm" id="dl-dxf" download>Download DXF</a>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="toolrail" role="toolbar" aria-label="Tools">
+          <button type="button" class="tool-btn" id="tool-select" aria-pressed="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-5 1-2 5z"/></svg>Select
+          </button>
+          <button type="button" class="tool-btn" id="edit-toggle" aria-pressed="false" title="Remove lines">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Remove
+          </button>
+        </div>
+
+        <div class="viewer-wrap">
+          <div class="sheet-viewer" id="viewer" tabindex="0" aria-label="Drawing. Drag to pan, scroll or use plus and minus to zoom.">
+            <svg id="canvas" class="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="canvas-title">
+              <title id="canvas-title">CAD drawing</title>
+            </svg>
+          </div>
+
+          <div class="pick tool seg" id="view-seg" role="group" aria-label="Which drawing" hidden>
+            <button type="button" class="seg-btn" data-view="redrawn" aria-pressed="true">Redrawn</button>
+            <button type="button" class="seg-btn" data-view="traced" aria-pressed="false">Traced</button>
+          </div>
+
+          <div class="dock tool" role="toolbar" aria-label="Drawing view">
+            <div class="seg" id="compare-seg" role="group" aria-label="Compare with the photo">
+              <button type="button" class="seg-btn" data-mode="cad" aria-pressed="true">Drawing</button>
+              <button type="button" class="seg-btn" data-mode="overlay" aria-pressed="false">Photo behind</button>
+              <button type="button" class="seg-btn" data-mode="lens" aria-pressed="false">Lens</button>
+            </div>
+            <span class="dock-rule" aria-hidden="true"></span>
+            <div class="layers" role="group" aria-label="Layers">
+              <button type="button" class="chip" data-layer="OUTLINE" aria-pressed="true"><span class="chip-key k-outline" aria-hidden="true"></span><span class="chip-text">Outline</span></button>
+              <button type="button" class="chip" data-layer="CENTER" aria-pressed="true"><span class="chip-key k-center" aria-hidden="true"></span><span class="chip-text">Centre lines</span></button>
+              <button type="button" class="chip" data-layer="DIM" aria-pressed="true"><span class="chip-key k-dim" aria-hidden="true"></span><span class="chip-text">Sizes</span></button>
+            </div>
+          </div>
+
+          <div class="zoom tool" role="toolbar" aria-label="Zoom">
+            <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+            <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+            <button type="button" class="icon-btn" id="zoom-fit" aria-label="Fit the drawing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Checks and sizes">
+          <div class="edit-box" id="edit-box" hidden>
+            <p class="edit-status" id="edit-status" role="status" aria-live="polite"></p>
+            <button type="button" class="btn btn--primary" id="dl-edited" hidden>Download edited DXF</button>
+            <button type="button" class="link edit-reset" id="edit-reset" hidden>Put all lines back</button>
+            <p class="error" id="edit-error" role="alert" hidden></p>
+          </div>
+
+          <div class="block" id="flags-block" hidden>
+            <h2 class="block-title" id="flags-title">Check before you use it</h2>
+            <ul class="flags" id="flags"></ul>
+          </div>
+
+          <div class="block">
+            <h2 class="t-letter">All sizes <span class="count" id="dim-count"></span></h2>
+            <ul class="dims" id="dims"></ul>
+            <p class="empty" id="dims-empty" hidden></p>
+          </div>
+
+          <dl class="titleblock">
+            <div><dt>Units</dt><dd id="tb-units"></dd></div>
+            <div><dt>Scale</dt><dd id="tb-scale"></dd></div>
+            <div><dt>Sizes matched</dt><dd id="tb-sizes"></dd></div>
+            <div><dt>Converted in</dt><dd id="tb-time"></dd></div>
+          </dl>
+
+          <details class="block changes">
+            <summary class="block-title">What was cleaned up</summary>
+            <ul class="notes" id="notes"></ul>
+          </details>
+
+          <p class="again"><a class="link" id="watch-again" href="#/">Watch it being made again</a></p>
+          <a class="btn btn--ghost" href="#/">Convert another sketch</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

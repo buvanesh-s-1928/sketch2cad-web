@@ -1,0 +1,60 @@
+[project]
+name = "sketch2cad"
+version = "0.1.0"
+description = "Hand-drawn 2D engineering sketch images to dimensioned, layered DXF (R2010) and SVG."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.10",
+    "scikit-image>=0.22",
+    "scipy>=1.11",
+    "ezdxf>=1.4",
+    "svgwrite>=1.4",
+    "pypdfium2>=4.30",
+    "pyyaml>=6.0",
+    "pillow>=10.1",
+    "requests>=2.31",
+    "fastapi>=0.165.0",
+    "uvicorn>=0.55.0",
+    "python-multipart>=0.0.34",
+]
+
+[project.scripts]
+sketch2cad = "sketch2cad.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sketch2cad"]
+artifacts = ["src/sketch2cad/web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["bench/synth.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/score.py" = ["E501"]  # markdown table templates
+"bench/synth2.py" = ["E501"]  # generator tables (styles, title-block text)
+"bench/score2.py" = ["E501"]  # markdown table templates
+"src/sketch2cad/read.py" = ["E501"]  # prompt text (changing it would invalidate cached answers)
+"src/sketch2cad/judge.py" = ["E501"]  # prompt text
+"src/sketch2cad/geometry_model.py" = ["E501"]  # prompt text (training uses it word for word)

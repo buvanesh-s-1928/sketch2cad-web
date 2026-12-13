@@ -1,0 +1,133 @@
+ingest:
+  pdf_dpi: 300
+  max_long_side: 2400        # larger photos are downscaled before processing
+
+restore:
+  proxy_long_side: 1200      # page detection runs on a copy this size
+  min_page_area: 0.20        # the page quad covers at least this share of the photo
+  crop_guard_ink: 0.98       # accept the page quad only if it holds >= 98% of the ink
+  bg_kernel_frac: 0.05       # illumination background kernel, share of the short side
+  sauvola_window: 31
+  sauvola_k: 0.20
+  min_speck_area: 6
+
+separate:
+  text_height_px: [10, 60]   # plausible handwritten character height range (page px)
+  light_stroke_ratio: 0.62   # strokes lighter than this share of the main ink darkness are annotation
+
+vectorize:
+  spur_px: 10                # skeleton spurs shorter than this are removed
+  line_tol_px: 1.8           # max distance of a pixel chain from a fitted line
+  arc_rmse_px: 1.2           # max RMS error for an arc / circle fit
+  min_chain_px: 8
+
+strokes:
+  # who decides which traced lines are dimension / extension / leader lines rather than part edges:
+  #   off      only the older rule: thinner and lighter lines are annotation
+  #   pens     measure each stroke's width to a fraction of a pixel; when the drawing clearly uses two
+  #            pens, the thinner one is annotation, otherwise the usual rule applies (pen.py)
+  #   vlm      the vision model that reads the labels sorts the numbered strokes (judge.py);
+  #            one more model request per drawing
+  #   network  the small classifier trained on generated sheets (strokes.py): large gain on those,
+  #            but it deleted real edges on a real pencil sketch
+  judge: pens
+  # on a drawing made with one pen, also take out whole dimension sets and leaders, found from their
+  # arrangement around each value the reader found (dimsets.py)
+  dimension_sets: true
+  threshold: 0.5             # network only: probability above which a stroke counts as annotation
+
+beautify:
+  snap_deg: 4.0              # near-horizontal / vertical lines are snapped
+  join_frac: 0.02            # gaps and overshoots up to this share of the drawing size are closed
+  circle_min_sweep: 300      # a curve covering at least this many degrees becomes a circle
+  # The tolerances above grow with the whole drawing. On a formal sheet (one with a frame) holding
+  # several views that is far larger than any part, so there each is also capped in character heights.
+  # A bare sketch has no frame and keeps the size-based tolerances.
+  join_cap_chars: 1.0        # largest gap closed between line ends
+  across_cap_chars: 0.5      # parallel pieces farther apart than this are two edges, not one wobbly one
+  join_of_length: 0.25       # an end moves at most this share of its own line's length
+  crumb_cap_chars: 1.0       # loose strokes shorter than this are dropped
+  island_cap_chars: 2.0      # unconnected groups shorter than this are stray marks
+  concentric_min_sweep: 120  # only arcs turning at least this many degrees are centred on a hole inside them
+  rejoin: true               # strokes a leader or centre line cut apart are joined before shapes are fitted (rejoin.py)
+
+# the constraint solver (solve.py): rebuilds the part from the traced ink and the written sizes.
+# Off until it beats the older sizing on sheets it was not tuned on.
+solver:
+  enabled: false
+  fillet_corners: true    # put back rounded corners the tracer lost, from the ink (corners.py)
+  min_hole_chars: 0.6     # circles narrower than this many character heights are dots and letters, not holes (0: keep all)
+  options: {}
+
+pipeline:
+  sheet_layout: true        # leave out the sheet frame, title block and shaded 3D pictures (layout.py)
+  circle_aspect: false       # experimental: correct a photo's page aspect from drawn circles (noisy on hand-drawn circles)
+
+vlm:
+  enabled: true
+  url: http://127.0.0.1:8100/v1/chat/completions
+  model: qwen3.8-flash-next
+  timeout_s: 900             # one patient request: a busy model queues it; it is never re-sent on a timeout
+  retries: 3                 # for connection errors only
+  long_side: 1600
+  max_tokens: 12000          # dense drawings have dozens of labels: about 100 tokens each
+  cache_dir: .vlm_cache      # relative to the output directory unless absolute
+
+# which engine draws: "classic" (trace the lines, size them from the labels the reader finds) or
+# "model" (a fine-tuned vision model answers with the geometry; see docs/MODEL_OUTPUT.md)
+# or "both" (the traced drawing, plus one the model writes as a script and our code fits to the ink)
+# or "usvg" (an Unlimited-SVG server redraws the picture as an SVG; its lines and texts are cleaned, sized
+# and exported like a trace, and the label reader above is not asked; falls back to classic if the server
+# is off or unreachable)
+# or "full" (usvg for the traced drawing, plus the model's script drawing as in "both")
+engine: classic
+
+usvg:
+  enabled: false             # the engine "usvg" needs this too
+  base_url: http://127.0.0.1:10000/v1
+  model: Unlimited-SVG
+  timeout_s: 900
+  max_tokens: 30000
+  input: photo               # photo: the picture as given; ink: our restored black-on-white ink (stained or textured
+                             # photos); auto: the photo, then the ink if the photo's answer ran out of tokens or had no part
+  cache_dir: .vlm_cache      # relative to the output directory unless absolute
+
+geometry_model:
+  url: http://127.0.0.1:8100/v1/chat/completions
+  model: CHANGE-ME            # the name the model server lists at /v1/models
+  timeout_s: 900
+  retries: 3
+  long_side: 1600             # match the image size used in training
+  max_tokens: 8000
+  prompt: null                # null = the prompt in geometry_model.py; set it to the training prompt
+  fallback: true              # if the answer is unusable, trace the lines the classic way
+  cache_dir: .vlm_cache
+
+bind:
+  outlier_frac: 0.08         # matches whose implied scale differs > 8% from the consensus are rejected
+
+web:
+  data_dir: .web_data        # uploads and results (one folder per drawing)
+  max_upload_mb: 16
+  max_queue: 8               # drawings waiting or running before new uploads are refused
+  workers: 1                 # conversions at the same time
+  keep_hours: 24             # results are deleted after this
+  uploads_per_hour: 30       # per network address
+  max_pending_per_visitor: 2 # drawings one browser may have waiting or running
+  max_megapixels: 100        # larger images and PDF pages are refused before decoding
+  client_ip_header: ""       # behind a proxy or tunnel: the header it writes the visitor's address to
+
+dxf:
+  version: R2010
+  insunits: 4                # 4 = millimetres
+  text_height: 3.5
+  layers:                    # name: [ACI colour, linetype]
+    OUTLINE: [7, CONTINUOUS]
+    CENTER: [1, CENTER]
+    HIDDEN: [8, HIDDEN]
+    DIM: [3, CONTINUOUS]
+    TEXT: [2, CONTINUOUS]
+    INFERRED: [6, DASHED]
+
+output:
+  units: mm
