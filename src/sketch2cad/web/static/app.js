@@ -45,7 +45,7 @@
     } catch { reader = { online: false }; }
     const box = $("#reader");
     box.dataset.state = reader.online ? "online" : "offline";
-    $("#reader-text").textContent = reader.online ? "Size reader online" : "Size reader offline";
+    $("#reader-text").textContent = reader.online ? "Dimension reader online" : "Dimension reader offline";
     box.title = reader.online ? `Model: ${reader.model}` : "Sizes cannot be read right now. Give a scale instead.";
     const sw = $("#opt-read");
     sw.disabled = !reader.online;
@@ -73,7 +73,7 @@
     const m = location.hash.match(/^#\/(drawing|replay)\/([0-9a-f]{32})$/);
     if (m) return openJob(m[2], m[1] === "replay");
     show("view-start");
-    document.title = "ZAiFi | Sketch to CAD";
+    document.title = "ZAi-Fi | Sketch to CAD";
     loadRecent();
   }
   addEventListener("hashchange", route);
@@ -109,8 +109,6 @@
     }
   }
   fileInput.addEventListener("change", () => upload(fileInput.files[0]));
-  const camera = $("#camera");
-  camera.addEventListener("change", () => { upload(camera.files[0]); camera.value = ""; });
   for (const ev of ["dragenter", "dragover"]) {
     drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("is-over"); });
   }
@@ -177,7 +175,7 @@
     const mine = visit;
     let latest = job, seen = 0;
     show("view-work");
-    document.title = `Converting ${stem(job.name)} | ZAiFi`;
+    document.title = `Converting ${stem(job.name)} | ZAi-Fi`;
     $("#work-verb").textContent = "Converting";
     $("#work-name").textContent = stem(job.name);
     $("#work-error").hidden = true;
@@ -242,7 +240,7 @@
     removed.clear();
     kept = {};
     $("#view-seg").hidden = !redrawn;
-    document.title = `${stem(job.name)} | ZAiFi Sketch to CAD`;
+    document.title = `${stem(job.name)} | ZAi-Fi Sketch to CAD`;
     showView(redrawn ? "redrawn" : "traced");
     viewer.focus({ preventScroll: true });
   }
@@ -305,7 +303,6 @@
     const fl = $("#flags");
     fl.replaceChildren(...flags.map((f) => h("li", null, f)));
     $("#flags-block").hidden = flags.length === 0;
-    $("#flags-title").textContent = `${flags.length} thing${flags.length === 1 ? "" : "s"} to check`;
 
     const ul = $("#dims");
     ul.replaceChildren();
@@ -477,7 +474,6 @@
   function setEditing(on) {
     editing = on;
     $("#edit-toggle").setAttribute("aria-pressed", String(on));
-    $("#tool-select").setAttribute("aria-pressed", String(!on));
     viewer.classList.toggle("mode-edit", on);
     showEdits();
   }
@@ -527,8 +523,7 @@
     markRemoved(best.id, on);
     showEdits();
   }
-  $("#tool-select").addEventListener("click", () => setEditing(false));
-  $("#edit-toggle").addEventListener("click", () => setEditing(true));
+  $("#edit-toggle").addEventListener("click", () => setEditing(!editing));
   $("#edit-reset").addEventListener("click", () => {
     for (const id of removed) markRemoved(id, false);
     removed.clear();
@@ -688,6 +683,8 @@
   }
 
   // ------------------------------------------------------------------ boot
+  // the margin drawings stand still, fully drawn, for people who ask for less motion
+  if (reduceMotion) for (const d of $$(".amb svg")) { d.pauseAnimations(); d.setCurrentTime(10); }
   checkReader();
   setInterval(checkReader, 20000);
   route();

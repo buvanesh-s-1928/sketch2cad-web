@@ -3,31 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZAiFi | Sketch to CAD</title>
+  <title>ZAi-Fi | Sketch to CAD</title>
   <meta name="description" content="Turn a photo of a hand-drawn engineering sketch into a dimensioned DXF.">
   <meta name="theme-color" content="#f2f1ec">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
   <!-- the ?v= forces browsers that cached earlier files to fetch these -->
-  <link rel="stylesheet" href="app.css?v=6">
-  <link rel="stylesheet" href="live.css?v=6">
-  <script src="live.js?v=6" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="app.css?v=7">
+  <link rel="stylesheet" href="live.css?v=7">
+  <script src="live.js?v=7" defer></script>
+  <script src="app.js?v=7" defer></script>
 </head>
 <body data-view="start">
+  <!-- the landing page's construction drawings, faint, in the margins -->
+  <div class="amb amb-compass" aria-hidden="true">
+    <svg viewBox="-230 -230 460 460" focusable="false">
+      <circle class="ink" cx="152.8" cy="3.9" r="2.4"/><circle class="ink" cx="153.2" cy="16.0" r="2.4"/><circle class="ink" cx="145.0" cy="35.2" r="2.4"/><circle class="ink" cx="142.5" cy="49.5" r="2.4"/><circle class="ink" cx="137.3" cy="57.4" r="2.4"/><circle class="ink" cx="132.2" cy="71.9" r="2.4"/><circle class="ink" cx="122.5" cy="87.9" r="2.4"/><circle class="ink" cx="113.1" cy="96.2" r="2.4"/><circle class="ink" cx="103.5" cy="114.3" r="2.4"/><circle class="ink" cx="90.6" cy="117.7" r="2.4"/><circle class="ink" cx="76.7" cy="136.3" r="2.4"/><circle class="ink" cx="68.6" cy="135.6" r="2.4"/><circle class="ink" cx="56.6" cy="141.2" r="2.4"/><circle class="ink" cx="34.7" cy="148.0" r="2.4"/><circle class="ink" cx="26.4" cy="143.4" r="2.4"/><circle class="ink" cx="10.2" cy="147.3" r="2.4"/><circle class="ink" cx="-6.5" cy="151.0" r="2.4"/><circle class="ink" cx="-17.2" cy="149.5" r="2.4"/><circle class="ink" cx="-36.4" cy="142.8" r="2.4"/><circle class="ink" cx="-50.5" cy="142.6" r="2.4"/><circle class="ink" cx="-61.5" cy="134.8" r="2.4"/><circle class="ink" cx="-80.8" cy="133.1" r="2.4"/><circle class="ink" cx="-83.6" cy="120.1" r="2.4"/><circle class="ink" cx="-101.6" cy="107.8" r="2.4"/><circle class="ink" cx="-110.3" cy="98.3" r="2.4"/><circle class="ink" cx="-124.0" cy="99.9" r="2.4"/><circle class="ink" cx="-127.5" cy="79.2" r="2.4"/><circle class="ink" cx="-133.2" cy="64.7" r="2.4"/><circle class="ink" cx="-136.1" cy="55.9" r="2.4"/><circle class="ink" cx="-140.5" cy="35.8" r="2.4"/><circle class="ink" cx="-146.8" cy="18.8" r="2.4"/><circle class="ink" cx="-154.6" cy="8.0" r="2.4"/><circle class="ink" cx="-143.6" cy="-6.5" r="2.4"/><circle class="ink" cx="-149.5" cy="-26.0" r="2.4"/><circle class="ink" cx="-145.3" cy="-34.6" r="2.4"/><circle class="ink" cx="-88.3" cy="-120.0" r="2.4"/><circle class="ink" cx="-82.0" cy="-123.2" r="2.4"/><circle class="ink" cx="-69.7" cy="-133.4" r="2.4"/><circle class="ink" cx="-56.8" cy="-139.0" r="2.4"/><circle class="ink" cx="-40.3" cy="-142.6" r="2.4"/><circle class="ink" cx="-24.9" cy="-148.9" r="2.4"/><circle class="ink" cx="-9.4" cy="-148.7" r="2.4"/><circle class="ink" cx="6.7" cy="-154.5" r="2.4"/><circle class="ink" cx="24.1" cy="-143.8" r="2.4"/><circle class="ink" cx="31.9" cy="-143.7" r="2.4"/><circle class="ink" cx="54.0" cy="-141.7" r="2.4"/><circle class="ink" cx="68.2" cy="-135.0" r="2.4"/><circle class="ink" cx="73.9" cy="-132.5" r="2.4"/><circle class="ink" cx="83.0" cy="-119.5" r="2.4"/><circle class="ink" cx="97.8" cy="-114.3" r="2.4"/><circle class="ink" cx="104.1" cy="-104.0" r="2.4"/><circle class="ink" cx="137.4" cy="-64.1" r="2.4"/><circle class="ink" cx="137.2" cy="-50.4" r="2.4"/><circle class="ink" cx="140.4" cy="-41.9" r="2.4"/><circle class="ink" cx="150.1" cy="-19.0" r="2.4"/><circle class="ink" cx="143.1" cy="-5.1" r="2.4"/>
+      <path class="centre" d="M-196 0H196M0-196V196"/>
+      <circle class="struck" r="150" pathLength="1">
+        <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="11s" repeatCount="indefinite"/>
+      </circle>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0;360;360" keyTimes="0;0.8;1" dur="11s" repeatCount="indefinite"/>
+        <path class="leg" d="M0 0L75 -135L150 0M75 -135v-30"/>
+        <circle class="leg" cx="75" cy="-135" r="8"/>
+      </g>
+      <path class="green" d="M-114.9 96.4L114.9 -96.4"/>
+    </svg>
+  </div>
+  <div class="amb amb-bolts" aria-hidden="true">
+    <svg viewBox="-230 -230 460 460" focusable="false">
+      <g class="turn">
+        <circle r="206"/><circle r="66"/><circle r="146" class="centre"/>
+        <circle cx="146" cy="0" r="23"/><circle cx="73" cy="126.4" r="23"/><circle cx="-73" cy="126.4" r="23"/>
+        <circle cx="-146" cy="0" r="23"/><circle cx="-73" cy="-126.4" r="23"/><circle cx="73" cy="-126.4" r="23"/>
+        <path class="centre" d="M-226 0H226M0-226V226"/>
+      </g>
+    </svg>
+  </div>
+  <div class="amb amb-plotter" aria-hidden="true">
+    <svg viewBox="0 0 480 300" focusable="false">
+      <path d="M12 24H468M12 34H468"/>
+      <path class="struck" pathLength="1" d="M40 250V70H150V150H330V120H440V250ZM95 110m-24 0a24 24 0 1 0 48 0a24 24 0 1 0-48 0">
+        <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.85;1" dur="12s" repeatCount="indefinite"/>
+      </path>
+      <g>
+        <animateMotion path="M40 250V70H150V150H330V120H440V250ZM95 110m-24 0a24 24 0 1 0 48 0a24 24 0 1 0-48 0" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" dur="12s" repeatCount="indefinite"/>
+        <circle class="red" r="9"/><path class="red" d="M-16 0h32M0-16v32"/>
+      </g>
+    </svg>
+  </div>
+
   <header class="nav">
     <div class="nav__bar">
-      <a class="brand" href="#/" aria-label="ZAiFi Sketch to CAD, start over">
-        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="20" fill="#333c4d"/><circle cx="49.5" cy="18" r="8.5" fill="#fff"/><path fill="#fff" d="M42 31H59V51L42 41.5ZM42 46L59 55.5V63L42 53.5ZM42 58L59 67.5V70Q60 82 69 84.5V89H31V84.5Q41 82 42 70Z"/></svg>
-        <span class="brand__word">ZAiFi <span class="brand__product">Sketch to CAD</span></span>
+      <a class="brand" href="#/" aria-label="ZAiFi CAD Sketch to CAD, start over">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <rect width="100" height="100" rx="20" fill="#333c4d" />
+  <circle cx="49.5" cy="18" r="8.5" fill="#fff"/><path fill="#fff" d="M42 31H59V51L42 41.5ZM42 46L59 55.5V63L42 53.5ZM42 58L59 67.5V70Q60 82 69 84.5V89H31V84.5Q41 82 42 70Z"/>
+</svg>
+        <span class="brand__word">ZAiFi<span class="brand__cad">CAD</span></span>
+        <span class="brand__product">Sketch to CAD</span>
       </a>
-      <div class="nav__end">
-        <p class="reader" id="reader" role="status" aria-live="polite">
-          <span class="reader-dot" aria-hidden="true"></span><span id="reader-text">Checking the size reader</span>
-        </p>
-        <a class="nav__link" href="https://zaifi-landing.vercel.app/#how">How it works</a>
-        <a class="nav__link" href="https://zaifi-landing.vercel.app/blog/">Blog</a>
-      </div>
+      <p class="reader" id="reader" role="status" aria-live="polite">
+        <span class="reader-dot" aria-hidden="true"></span><span id="reader-text">Checking the dimension reader</span>
+      </p>
     </div>
   </header>
 
@@ -35,34 +74,34 @@
     <!-- ============================================================ start -->
     <section class="view view-start" id="view-start" aria-labelledby="start-title">
       <div class="start-copy">
-        <h1 id="start-title">Turn a sketch into a dimensioned DXF.</h1>
+        <p class="chap">Free preview</p>
+        <h1 id="start-title">Turn a hand sketch into a dimensioned DXF.</h1>
         <p class="lede">Drop a photo or scan of the sketch. The written sizes are read, the lines are cleaned up, and the part is drawn to those sizes.</p>
       </div>
 
       <div class="start-up">
-        <label class="up__zone" id="drop" for="file">
-          <input id="file" class="sr-only" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.pdf,image/*,application/pdf">
-          <svg class="up__art" viewBox="0 0 120 84" aria-hidden="true">
-            <path class="art-part" pathLength="1" d="M18 66V28h30V16h54v50z"/>
-            <circle class="art-hole" pathLength="1" cx="78" cy="42" r="9"/>
-            <path class="art-centre" d="M64 42h28M78 28v28"/>
-            <path class="art-dim" pathLength="1" d="M18 78h84M18 72v10M102 72v10"/>
-          </svg>
-          <span class="up__big">Drop your sketch here</span>
-          <span class="up__meta">PNG, JPG, WebP, TIFF or PDF, up to <span id="max-mb">16</span>&nbsp;MB.<span class="up__paste"> Or paste it with Ctrl+V.</span></span>
-          <span class="btn btn--primary">Choose a file</span>
-        </label>
-        <!-- phones and tablets: open the camera directly -->
-        <label class="btn btn--ghost up__camera">
-          <input id="camera" class="sr-only" type="file" accept="image/*" capture="environment">
-          Use your phone camera
-        </label>
+        <div class="up__stack">
+          <span class="up__sheet up__sheet--a" aria-hidden="true"></span>
+          <span class="up__sheet up__sheet--b" aria-hidden="true"></span>
+          <label class="up__zone" id="drop" for="file">
+            <input id="file" class="sr-only" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.pdf,image/*,application/pdf">
+            <svg class="up__art" viewBox="0 0 120 84" aria-hidden="true">
+              <path class="art-part" pathLength="1" d="M18 66V28h30V16h54v50z"/>
+              <circle class="art-hole" pathLength="1" cx="78" cy="42" r="9"/>
+              <path class="art-centre" d="M64 42h28M78 28v28"/>
+              <path class="art-dim" pathLength="1" d="M18 78h84M18 72v10M102 72v10"/>
+            </svg>
+            <span class="up__big">Drop a sketch here</span>
+            <span class="up__meta">PNG, JPG, WebP, TIFF or PDF, up to <span id="max-mb">16</span>&nbsp;MB.</span>
+            <span class="btn btn--primary">Choose a file</span>
+          </label>
+        </div>
 
         <div class="options">
           <label class="switch">
             <input id="opt-read" type="checkbox" role="switch" checked>
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-            <span class="switch-text">Read the written sizes</span>
+            <span class="switch-text">Read the written dimensions</span>
           </label>
           <label class="field">
             <span class="field-label">Scale if no size can be read</span>
@@ -73,7 +112,7 @@
           </label>
         </div>
         <p class="error" id="start-error" role="alert" hidden></p>
-        <p class="reader-note" id="reader-note" role="status" hidden>The size reader is offline right now, so lines are traced but not sized. Give a scale to get millimetres, or try again later.</p>
+        <p class="reader-note" id="reader-note" role="status" hidden>The dimension reader is offline right now, so lines are traced but not sized. Give a scale to get millimetres, or try again later.</p>
 
         <div class="recent sheet" id="recent" hidden>
           <h2 class="t-letter">Recent drawings</h2>
@@ -86,9 +125,9 @@
         <dl class="specs">
           <div><dt>Works best on</dt><dd>One view of one flat part, with straight lines and circles, photographed or scanned straight on.</dd></div>
           <div><dt>Not yet</dt><dd>Several views on one sheet, 3D views, section views and hidden lines.</dd></div>
-          <div><dt>Privacy</dt><dd>Your drawings are shown only in this browser and are deleted after 24 hours.</dd></div>
+          <div><dt>Check it</dt><dd>Lines can be missing or extra. Check every line and size before you use the DXF.</dd></div>
         </dl>
-        <p class="footnote">This is a prototype. Lines can be missing or extra, so check every line and size before you use the DXF.</p>
+        <p class="footnote">This is a prototype. Your drawings are shown only in this browser and are deleted after 24 hours.</p>
       </div>
     </section>
 
@@ -121,34 +160,16 @@
 
     <!-- ============================================================ result -->
     <section class="view view-result" id="view-result" hidden aria-labelledby="result-title">
-      <div class="result-head">
-        <div class="result-name">
-          <h1 id="result-title" class="result-title"></h1>
-          <p class="result-meta" id="result-meta"></p>
-        </div>
-        <div class="result-actions">
-          <a class="link" id="dl-input" download>Original</a>
-          <a class="btn btn--ghost btn--sm" id="dl-svg" download>SVG</a>
-          <a class="btn btn--ghost btn--sm" id="dl-report" download>Report</a>
-          <a class="btn btn--primary btn--sm" id="dl-dxf" download>Download DXF</a>
-        </div>
-      </div>
-
       <div class="result">
-        <div class="toolrail" role="toolbar" aria-label="Tools">
-          <button type="button" class="tool-btn" id="tool-select" aria-pressed="true">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-5 1-2 5z"/></svg>Select
-          </button>
-          <button type="button" class="tool-btn" id="edit-toggle" aria-pressed="false" title="Remove lines">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Remove
-          </button>
-        </div>
-
         <div class="viewer-wrap">
-          <div class="sheet-viewer" id="viewer" tabindex="0" aria-label="Drawing. Drag to pan, scroll or use plus and minus to zoom.">
+          <div class="sheet sheet-viewer" id="viewer" tabindex="0" aria-label="Drawing. Drag to pan, scroll or use plus and minus to zoom.">
             <svg id="canvas" class="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="canvas-title">
               <title id="canvas-title">CAD drawing</title>
             </svg>
+            <div class="zones" aria-hidden="true">
+              <p class="zone-row"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></p>
+              <p class="zone-col"><span>A</span><span>B</span><span>C</span><span>D</span></p>
+            </div>
           </div>
 
           <div class="pick tool seg" id="view-seg" role="group" aria-label="Which drawing" hidden>
@@ -158,15 +179,17 @@
 
           <div class="dock tool" role="toolbar" aria-label="Drawing view">
             <div class="seg" id="compare-seg" role="group" aria-label="Compare with the photo">
-              <button type="button" class="seg-btn" data-mode="cad" aria-pressed="true">Drawing</button>
-              <button type="button" class="seg-btn" data-mode="overlay" aria-pressed="false">Photo behind</button>
+              <button type="button" class="seg-btn" data-mode="cad" aria-pressed="true">CAD</button>
               <button type="button" class="seg-btn" data-mode="lens" aria-pressed="false">Lens</button>
+              <button type="button" class="seg-btn" data-mode="overlay" aria-pressed="false">Overlay</button>
             </div>
+            <span class="dock-rule" aria-hidden="true"></span>
+            <button type="button" class="chip" id="edit-toggle" aria-pressed="false">Remove lines</button>
             <span class="dock-rule" aria-hidden="true"></span>
             <div class="layers" role="group" aria-label="Layers">
               <button type="button" class="chip" data-layer="OUTLINE" aria-pressed="true"><span class="chip-key k-outline" aria-hidden="true"></span><span class="chip-text">Outline</span></button>
               <button type="button" class="chip" data-layer="CENTER" aria-pressed="true"><span class="chip-key k-center" aria-hidden="true"></span><span class="chip-text">Centre lines</span></button>
-              <button type="button" class="chip" data-layer="DIM" aria-pressed="true"><span class="chip-key k-dim" aria-hidden="true"></span><span class="chip-text">Sizes</span></button>
+              <button type="button" class="chip" data-layer="DIM" aria-pressed="true"><span class="chip-key k-dim" aria-hidden="true"></span><span class="chip-text">Dimensions</span></button>
             </div>
           </div>
 
@@ -177,31 +200,41 @@
           </div>
         </div>
 
-        <aside class="panel" aria-label="Checks and sizes">
-          <div class="edit-box" id="edit-box" hidden>
-            <p class="edit-status" id="edit-status" role="status" aria-live="polite"></p>
-            <button type="button" class="btn btn--primary" id="dl-edited" hidden>Download edited DXF</button>
-            <button type="button" class="link edit-reset" id="edit-reset" hidden>Put all lines back</button>
-            <p class="error" id="edit-error" role="alert" hidden></p>
-          </div>
-
-          <div class="block" id="flags-block" hidden>
-            <h2 class="block-title" id="flags-title">Check before you use it</h2>
-            <ul class="flags" id="flags"></ul>
-          </div>
-
-          <div class="block">
-            <h2 class="t-letter">All sizes <span class="count" id="dim-count"></span></h2>
-            <ul class="dims" id="dims"></ul>
-            <p class="empty" id="dims-empty" hidden></p>
-          </div>
-
+        <aside class="panel" aria-labelledby="result-title">
+          <h1 id="result-title" class="result-title"></h1>
+          <p class="result-meta" id="result-meta"></p>
           <dl class="titleblock">
             <div><dt>Units</dt><dd id="tb-units"></dd></div>
             <div><dt>Scale</dt><dd id="tb-scale"></dd></div>
             <div><dt>Sizes matched</dt><dd id="tb-sizes"></dd></div>
             <div><dt>Converted in</dt><dd id="tb-time"></dd></div>
           </dl>
+
+          <div class="downloads">
+            <a class="btn btn--primary" id="dl-dxf" download>Download DXF</a>
+            <div class="edit-box" id="edit-box" hidden>
+              <p class="edit-status" id="edit-status" role="status" aria-live="polite"></p>
+              <button type="button" class="btn btn--primary" id="dl-edited" hidden>Download edited DXF</button>
+              <button type="button" class="link edit-reset" id="edit-reset" hidden>Put all lines back</button>
+              <p class="error" id="edit-error" role="alert" hidden></p>
+            </div>
+            <div class="downloads-more">
+              <a class="link" id="dl-svg" download>SVG</a>
+              <a class="link" id="dl-report" download>Report</a>
+              <a class="link" id="dl-input" download>Original</a>
+            </div>
+          </div>
+
+          <div class="block" id="flags-block" hidden>
+            <h2 class="block-title">Check before you use it</h2>
+            <ul class="flags" id="flags"></ul>
+          </div>
+
+          <div class="block">
+            <h2 class="block-title">Dimensions <span class="count" id="dim-count"></span></h2>
+            <ul class="dims" id="dims"></ul>
+            <p class="empty" id="dims-empty" hidden></p>
+          </div>
 
           <details class="block changes">
             <summary class="block-title">What was cleaned up</summary>
